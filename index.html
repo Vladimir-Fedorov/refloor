@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор напольных покрытий</title>
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+  <div class="calculator">
+    <div class="calculator__wrapper">
+      <h1 class="calculator__title">Калькулятор напольных покрытий</h1>
+      
+      <form class="calculator__form" id="calc-form">
+        <div class="calculator__section calculator-section">
+          <button type="button" class="calculator__reset" id="reset-btn">Сбросить все параметры</button>
+        </div>
+        
+        <div class="calculator__section calculator-section">
+          <h2 class="calculator-section__title">Форма помещения</h2>
+          <div class="calculator-section__shape shape-selector">
+            <label class="shape-selector__option">
+              <input type="radio" name="room-shape" value="rectangle" checked class="shape-selector__input">
+              <span class="shape-selector__button">Прямоугольник</span>
+            </label>
+            <label class="shape-selector__option">
+              <input type="radio" name="room-shape" value="custom" class="shape-selector__input">
+              <span class="shape-selector__button">Несколько сегментов</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="calculator__section calculator-section">
+          <h2 class="calculator-section__title">Размеры помещения</h2>
+          <div class="calculator-section__dimensions dimensions" id="dimensions-container">
+            <div class="dimensions__field field">
+              <label for="length" class="field__label">Длина (м)</label>
+              <input type="number" id="length" name="length" step="0.01" min="0" required class="field__input">
+            </div>
+            <div class="dimensions__field field">
+              <label for="width" class="field__label">Ширина (м)</label>
+              <input type="number" id="width" name="width" step="0.01" min="0" required class="field__input">
+            </div>
+          </div>
+          
+          <div class="dimensions__segments segments segments--hidden" id="custom-segments">
+            <h3 class="segments__title">Дополнительные сегменты</h3>
+            <div class="segments__list" id="segments-list">
+              <div class="segments__item segment">
+                <div class="field">
+                  <label class="field__label">Длина сегмента (м)</label>
+                  <input type="number" class="segment__length field__input" step="0.01" min="0">
+                </div>
+                <div class="field">
+                  <label class="field__label">Ширина сегмента (м)</label>
+                  <input type="number" class="segment__width field__input" step="0.01" min="0">
+                </div>
+              </div>
+            </div>
+            <button type="button" class="segments__add" id="add-segment">Добавить сегмент</button>
+          </div>
+        </div>
+
+        <div class="calculator__section calculator-section">
+          <h2 class="calculator-section__title">Тип покрытия</h2>
+          <div class="material-selector">
+            <label class="material-selector__option">
+              <input class="material-selector__input" type="radio" name="material-type" value="pvc-board" data-package-area="4.89" data-package-price="6405.9">
+              <span class="material-selector__visual">ПВХ доска (4.89 м² в упаковке)</span>
+            </label>
+            <label class="material-selector__option">
+              <input class="material-selector__input" type="radio" name="material-type" value="quartz-vinyl-laminate" data-package-area="2.196" data-package-price="2832.84">
+              <span class="material-selector__visual">Кварц-виниловый ламинат (2.196 м² в упаковке)</span>
+            </label>
+            <label class="material-selector__option">
+              <input class="material-selector__input" type="radio" name="material-type" value="quartz-vinyl-parquet" data-package-area="2.225" data-package-price="6953.125">
+              <span class="material-selector__visual">Кварц-виниловый паркет (2.225 м² в упаковке)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="calculator__section calculator-section">
+          <h2 class="calculator-section__title">Способ укладки</h2>
+          <div class="field">
+            <label for="installation-method" class="field__label">Метод укладки</label>
+            <select id="installation-method" name="installation-method" required class="field__select">
+              <option value="">Выберите способ укладки</option>
+              <option value="straight" data-stock="5">Прямая укладка (5% запаса)</option>
+              <option value="diagonal" data-stock="7">Диагональная укладка (7% запаса)</option>
+              <option value="herringbone" data-stock="20">Елочка (20% запаса)</option>
+              <option value="complex" data-stock="25">Сложная укладка (25% запаса)</option>
+            </select>
+          </div>
+        </div>
+      </form>
+
+      <div class="calculator__results results results--hidden" id="results">
+        <h2 class="results__title">Результаты расчета</h2>
+        <div class="results__item results-item">
+          <label class="results-item__label">Площадь помещения:</label>
+          <span class="results-item__value" id="room-area">0 м²</span> 
+        </div>
+        <div class="results__item results-item">
+          <label class="results-item__label">Запас материала:</label>
+          <div class="results-item__value">
+            <span id="stock-percentage">0</span>% (<span id="stock-area">0 м²</span>)
+          </div>
+        </div>
+        <div class="results__item results-item">
+          <label class="results-item__label">Общая площадь материала к покупке:</label>
+          <span class="results-item__value" id="total-material">0 м²</span> 
+        </div>
+        <div class="results__item results-item">
+          <label class="results-item__label">Количество упаковок:</label>
+          <span class="results-item__value" id="package-quantity">0 шт.</span>
+        </div>
+        <div class="results__item results-item">
+          <label class="results-item__label">Общая площадь в упаковках:</label>
+          <span class="results-item__value" id="total-package-area">0 м²</span>
+        </div>
+        <div class="results__item results-item">
+          <label class="results-item__label">Цена за упаковку:</label>
+          <span class="results-item__value" id="package-price">0 ₽</span>
+        </div>
+        <div class="results__item results-item results-item--total">
+          <label class="results-item__label">Общая стоимость:</label>
+          <span class="results-item__value" id="total-cost">0 ₽</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
